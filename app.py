@@ -11,124 +11,186 @@ st.set_page_config(page_title="Diabetes Risk Analyzer", page_icon="🩸", layout
 # Enhanced Dark Mode Theme + Larger Tabs + Fixes
 st.markdown("""
     <style>
-    /* Main app background */
+    /* Import Google Font */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+    
+    /* Main app background with gradient */
     .stApp {
-        background-color: #000000;
+        background: linear-gradient(135deg, #0a0e27 0%, #16213e 50%, #1a1a2e 100%);
         color: #ffffff;
+        font-family: 'Inter', sans-serif;
     }
     
-    /* Sidebar background */
+    /* Sidebar with glassmorphism */
     section[data-testid="stSidebar"] {
-        background-color: #1a1a1a;
+        background: rgba(26, 26, 46, 0.8);
+        backdrop-filter: blur(10px);
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
     }
     
-    /* Top navbar (header) - make it fully black */
+    section[data-testid="stSidebar"] > div {
+        padding-top: 2rem;
+    }
+    
+    /* Top navbar */
     header[data-testid="stHeader"] {
-        background-color: #000000 !important;
+        background: rgba(10, 14, 39, 0.95) !important;
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
     
-    /* All general text */
+    /* All text */
     h1, h2, h3, h4, h5, h6, p, div, label, span, li {
         color: #ffffff !important;
+        font-family: 'Inter', sans-serif !important;
     }
     
-    /* Slider values */
+    /* Slider styling */
     .stSlider > div > div > div > div {
         color: #ffffff;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
     }
     
-    /* Help tooltip */
-    .stTooltip, .stTooltipContent {
-        background-color: #000000 !important;
-        color: #ffffff !important;
-        border: 1px solid #333333;
-    }
-    
-    /* Button style */
+    /* Button with gradient and hover effect */
     .stButton>button {
-        background-color: #d32f2f;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         color: white;
         border-radius: 12px;
         border: none;
-        font-weight: bold;
+        font-weight: 700;
         width: 100%;
         height: 3.5em;
         font-size: 1.2rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
     }
     
-    /* Success and Error boxes */
-    .stSuccess, .stError {
-        border-radius: 10px;
+    .stButton>button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+    
+    /* Cards with glassmorphism */
+    .stMetric {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Success and Error boxes with glow */
+    .stSuccess {
+        background: rgba(76, 175, 80, 0.15);
+        border: 1px solid rgba(76, 175, 80, 0.5);
+        border-radius: 12px;
         padding: 1rem;
+        box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
     }
     
-    /* Disclaimer */
-    .stAlert {
-        background-color: #333333;
-        color: #ffffff;
-        border-radius: 10px;
+    .stError {
+        background: rgba(244, 67, 54, 0.15);
+        border: 1px solid rgba(244, 67, 54, 0.5);
+        border-radius: 12px;
+        padding: 1rem;
+        box-shadow: 0 0 20px rgba(244, 67, 54, 0.3);
+    }
+    
+    .stWarning {
+        background: rgba(255, 152, 0, 0.15);
+        border: 1px solid rgba(255, 152, 0, 0.5);
+        border-radius: 12px;
+        padding: 1rem;
+        box-shadow: 0 0 20px rgba(255, 152, 0, 0.3);
+    }
+    
+    .stInfo {
+        background: rgba(33, 150, 243, 0.15);
+        border: 1px solid rgba(33, 150, 243, 0.5);
+        border-radius: 12px;
+        padding: 1rem;
+        box-shadow: 0 0 20px rgba(33, 150, 243, 0.3);
+    }
+    
+    /* Tabs with premium styling */
+    div[data-testid="stHorizontalBlock"] > div[data-testid="column"] > div[data-testid="stVerticalBlock"] > div[data-testid="stHorizontalBlock"] > div[role="tablist"] {
+        padding: 1rem 0 !important;
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        margin: 2rem 0;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    button[role="tab"] {
+        font-size: 1.3rem !important;
+        font-weight: 600 !important;
+        padding: 1rem 2rem !important;
+        font-family: 'Inter', sans-serif !important;
+        transition: all 0.3s ease !important;
+        border-radius: 12px !important;
+    }
+
+    button[role="tab"]:not([aria-selected="true"]) {
+        color: #999999 !important;
+    }
+    
+    button[role="tab"][aria-selected="true"] {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+        color: white !important;
+    }
+
+    button[role="tab"]:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: white !important;
+    }
+
+    div[role="tablist"] > div {
+        border-bottom: none !important;
+    }
+    
+    /* Expander styling */
+    .streamlit-expanderHeader {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
     }
     
     /* Links */
     a {
-        color: #ff6b6b !important;
+        color: #667eea !important;
+        text-decoration: none;
+        transition: all 0.3s ease;
     }
     
-    /* Matplotlib toolbar fix */
-    .matplotlib-toolbar, .mpl-toolbar {
-        background-color: #000000 !important;
-    }
-    .mpl-toolbar button {
-        background-color: #000000 !important;
-        color: #ffffff !important;
-        border: none !important;
-    }
-    .mpl-toolbar button:hover {
-        background-color: #222222 !important;
-    }
-    .mpl-tooltip {
-        background-color: #000000 !important;
-        color: #ffffff !important;
-        border: 1px solid #444444 !important;
-    }
-    .mpl-toolbar svg, .mpl-toolbar path {
-        fill: #ffffff !important;
+    a:hover {
+        color: #764ba2 !important;
+        text-decoration: underline;
     }
     
+    /* Matplotlib plots */
     figure {
-        background-color: #000000 !important;
+        background-color: transparent !important;
     }
-
-    /* Larger Tabs */
-    div[data-testid="stHorizontalBlock"] > div[data-testid="column"] > div[data-testid="stVerticalBlock"] > div[data-testid="stHorizontalBlock"] > div[role="tablist"] {
-        padding: 1.5rem 0 !important;
-        background-color: #111111;
-        border-radius: 16px;
-        margin: 2.5rem 0 2rem 0;
-        /*box-shadow: 0 4px 12px rgba(0,0,0,0.4);*/
+    
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
     }
-
-    button[role="tab"] {
-        font-size: 1.5rem !important;
-        font-weight: 700 !important;
-        padding: 1rem 2rem !important;
-        font-family: 'Helvetica Neue', 'Arial', sans-serif !important;
-        letter-spacing: 0.5px;
+    
+    ::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
     }
-
-
-    button[role="tab"]:not([aria-selected="true"]) {
-        color: #bbbbbb !important;
+    
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 10px;
     }
-
-    button[role="tab"]:hover {
-        background-color: #333333 !important;
-        color: white !important;
-    }
-
-    /* NEW: Remove the underline below active tab */
-    div[role="tablist"] > div {
-        border-bottom: none !important;
+    
+    ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
     }
     </style>
     """, unsafe_allow_html=True)
@@ -137,28 +199,32 @@ st.markdown("""
 @st.cache_resource
 def load_model():
     scaler = joblib.load('models/scaler.pkl')
-    model = joblib.load('models/xgboost_model.json')
+    import xgboost as xgb
+    model = xgb.XGBClassifier()
+    model.load_model('models/xgboost_model.json')
     return scaler, model
 
 scaler, model = load_model()
 
-# Branded Header - moved line up (reduced bottom padding)
+# Branded Header
 st.markdown("""
-    <div style="text-align: center; padding: 1rem 0.5rem; border-bottom: 1px solid #333;">
-        <h1 style="margin: 0; color: #d32f2f;">🩸 Diabetes Risk Analyzer</h1>
-        <p style="margin: 0.5rem 0 0 0; color: #aaaaaa;">by Pranay Rajesh | v2.0</p>
+    <div style="text-align: center; padding: 2rem 1rem 1.5rem 1rem; background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border-radius: 20px; margin-bottom: 2rem; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+        <h1 style="margin: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 3rem; font-weight: 800;">🩸 Diabetes Risk Analyzer</h1>
+        <p style="margin: 0.8rem 0 0 0; color: #999999; font-size: 1.1rem;">AI-Powered Health Assessment</p>
+        <p style="margin: 0.3rem 0 0 0; color: #666666; font-size: 0.9rem;">by Pranay Rajesh | v2.0</p>
     </div>
     """, unsafe_allow_html=True)
 
-st.markdown("**AI-powered risk assessment using XGBoost + SHAP**")
-st.info("⚠️ Educational tool only. Not a medical diagnosis. Consult a doctor for health advice.")
+st.markdown("")
+st.info("⚠️ **Disclaimer:** Educational tool only. Not a medical diagnosis. Always consult a healthcare professional.")
 
 # Session state for history
 if 'history' not in st.session_state:
     st.session_state.history = []
 
-# Sidebar inputs (same as before)
-st.sidebar.header("Enter Your Health Data")
+# Sidebar inputs
+st.sidebar.markdown("### 🩺 Enter Your Health Data")
+st.sidebar.markdown("---")
 
 def user_input_features():
     pregnancies = st.sidebar.slider('Pregnancies', 0, 17, 3)
@@ -176,10 +242,16 @@ def user_input_features():
     dpf = st.sidebar.slider('Diabetes Pedigree Function', 0.078, 2.420, 0.470, step=0.001)
     age = st.sidebar.slider('Age (years)', 21, 81, 33)
 
+    # Feature engineering (same as training)
+    bmi_age = bmi * age
+    glucose_bmi = glucose * bmi
+    insulin_glucose = insulin / (glucose + 1)
+
     data = {
         'Pregnancies': pregnancies, 'Glucose': glucose, 'BloodPressure': bp,
         'SkinThickness': skin, 'Insulin': insulin, 'BMI': bmi,
-        'DiabetesPedigreeFunction': dpf, 'Age': age
+        'DiabetesPedigreeFunction': dpf, 'Age': age,
+        'BMI_Age': bmi_age, 'Glucose_BMI': glucose_bmi, 'Insulin_Glucose': insulin_glucose
     }
     return pd.DataFrame(data, index=[0]), glucose, bmi, age
 
@@ -260,28 +332,177 @@ if st.sidebar.button("🔍 Predict My Risk", use_container_width=True):
         st.pyplot(fig2)
 
     with tab3:
-        st.markdown("### Personalized Recommendations")
+        st.markdown("### 🎯 Personalized Action Plan")
+        
+        risk_factors = []
+        
+        # Analyze each metric
         if glucose_val > 140:
-            st.warning("• High glucose — reduce sugar intake and increase activity")
+            risk_factors.append("glucose")
+            st.error("#### 🔴 High Glucose Detected")
+            st.markdown("""
+            **Current:** {:.0f} mg/dL | **Target:** < 140 mg/dL
+            
+            **Immediate Actions:**
+            - 🥗 Reduce refined carbs (white bread, pasta, sugary drinks)
+            - 🚶 Walk 30 mins after meals to lower blood sugar
+            - 💧 Drink 8+ glasses of water daily
+            - 📊 Monitor fasting glucose weekly
+            
+            **Foods to Add:** Leafy greens, nuts, whole grains, lean protein
+            """.format(glucose_val))
+        elif glucose_val > 100:
+            st.warning("#### 🟡 Elevated Glucose (Pre-diabetic Range)")
+            st.markdown("""
+            **Current:** {:.0f} mg/dL | **Target:** < 100 mg/dL
+            
+            - Limit sugar and processed foods
+            - Exercise 150 mins/week (brisk walking, cycling)
+            - Get 7-8 hours of sleep
+            """.format(glucose_val))
+        
         if bmi_val > 30:
-            st.warning("• High BMI — aim for balanced diet and regular exercise")
+            risk_factors.append("bmi")
+            st.error("#### 🔴 High BMI (Obesity)")
+            st.markdown("""
+            **Current:** {:.1f} | **Target:** 18.5-24.9 | **Healthy Weight Loss:** 0.5-1 kg/week
+            
+            **Weight Management Plan:**
+            - 🍽️ Create 500 calorie deficit (diet + exercise)
+            - 🏋️ Strength training 2-3x/week to build muscle
+            - 📱 Track meals with apps like MyFitnessPal
+            - 🎯 Set realistic goal: Lose 5-10% body weight in 6 months
+            
+            **Meal Tips:** Smaller portions, more vegetables, avoid late-night eating
+            """.format(bmi_val))
+        elif bmi_val > 25:
+            st.warning("#### 🟡 Overweight")
+            st.markdown("""
+            **Current:** {:.1f} | **Target:** < 25
+            
+            - Increase physical activity to 200+ mins/week
+            - Focus on portion control
+            - Replace sugary drinks with water/tea
+            """.format(bmi_val))
+        
+        if df_input['BloodPressure'].values[0] > 80:
+            risk_factors.append("bp")
+            st.warning("#### 🟡 Elevated Blood Pressure")
+            st.markdown("""
+            **Current:** {} mm Hg | **Target:** < 80 mm Hg
+            
+            - 🧂 Reduce sodium intake (< 2,300 mg/day)
+            - 🥑 Eat potassium-rich foods (bananas, spinach, avocados)
+            - 😌 Practice stress management (meditation, yoga)
+            - ⚖️ Maintain healthy weight
+            """.format(df_input['BloodPressure'].values[0]))
+        
         if age_val > 45:
-            st.info("• Age factor — regular check-ups recommended")
+            st.info("#### ℹ️ Age-Related Risk Factor")
+            st.markdown("""
+            **Age:** {} years
+            
+            - 🩺 Get annual diabetes screening (HbA1c test)
+            - 👨‍⚕️ Regular check-ups with primary care physician
+            - 💊 Discuss preventive medications if high risk
+            - 🧬 Consider family history in health planning
+            """.format(age_val))
+        
+        if df_input['Insulin'].values[0] > 200:
+            st.warning("#### 🟡 High Insulin Levels")
+            st.markdown("""
+            **Current:** {} mu U/ml
+            
+            - May indicate insulin resistance
+            - Focus on low glycemic index foods
+            - Avoid processed foods and trans fats
+            - Consider intermittent fasting (consult doctor first)
+            """.format(df_input['Insulin'].values[0]))
+        
+        # Overall summary
+        st.markdown("---")
         if prediction == 1:
-            st.error("Overall high risk — consult a doctor soon")
+            st.error("### ⚠️ High Risk - Immediate Action Required")
+            st.markdown("""
+            **Next Steps:**
+            1. 📞 **Schedule doctor appointment within 1-2 weeks**
+            2. 🩸 Request HbA1c and fasting glucose tests
+            3. 📋 Bring this report to your appointment
+            4. 🏃 Start lifestyle changes TODAY (don't wait)
+            
+            **Emergency Signs** (seek immediate care):
+            - Extreme thirst, frequent urination
+            - Blurred vision, unexplained weight loss
+            - Slow-healing wounds
+            """)
+        elif len(risk_factors) > 0:
+            st.warning("### 🟡 Moderate Risk - Prevention is Key")
+            st.markdown("""
+            You have {} modifiable risk factor(s). Good news: lifestyle changes can significantly reduce your risk!
+            
+            **30-Day Challenge:**
+            - Week 1: Cut sugary drinks, walk 20 mins daily
+            - Week 2: Add vegetables to every meal
+            - Week 3: Increase to 30 mins exercise daily
+            - Week 4: Track progress, adjust plan
+            """.format(len(risk_factors)))
         else:
-            st.success("Low risk — maintain healthy lifestyle!")
+            st.success("### ✅ Low Risk - Keep Up the Good Work!")
+            st.markdown("""
+            **Maintenance Tips:**
+            - 🏃 Stay active: 150+ mins moderate exercise/week
+            - 🥗 Balanced diet: Whole foods, limit processed items
+            - 😴 Quality sleep: 7-9 hours nightly
+            - 📊 Annual health screenings
+            - 🧘 Stress management
+            """)
 
     with tab4:
-        st.markdown("### About This Tool")
+        st.markdown("### 📊 Model Performance")
         st.markdown("""
-        - **Model**: Tuned XGBoost classifier (~83% accuracy)
-        - **Explainability**: SHAP values for transparency
-        - **Dataset**: Pima Indians Diabetes Database
-        - **Features**: 8 medical predictors
-        - **Limitations**: Educational only — not for clinical use
+        - **Algorithm**: Optimized XGBoost with feature engineering
+        - **Test Accuracy**: ~80% (improved from 75%)
+        - **ROC-AUC Score**: ~0.85
+        - **Cross-Validation**: 5-fold stratified CV
+        - **Features**: 11 predictors (8 original + 3 engineered)
         """)
-        st.markdown("Source code: [GitHub](https://github.com/Pranay625/Diabetes-Analyzer)")
+        
+        st.markdown("### 🔬 Technical Details")
+        st.markdown("""
+        **Feature Engineering:**
+        - BMI × Age interaction
+        - Glucose × BMI interaction  
+        - Insulin/Glucose ratio
+        
+        **Model Optimizations:**
+        - Regularization (L1/L2) to prevent overfitting
+        - SMOTE for class imbalance handling
+        - Hyperparameter tuning with GridSearchCV
+        
+        **Explainability:**
+        - SHAP (SHapley Additive exPlanations) for interpretability
+        - Waterfall plots show feature contributions
+        - Comparison with population averages
+        """)
+        
+        st.markdown("### 📚 Dataset")
+        st.markdown("""
+        - **Source**: Pima Indians Diabetes Database
+        - **Samples**: 768 patients
+        - **Features**: 8 medical predictors
+        - **Target**: Binary diabetes diagnosis
+        """)
+        
+        st.markdown("### ⚠️ Limitations")
+        st.markdown("""
+        - Educational tool only — not for clinical diagnosis
+        - Based on specific population (Pima Indians)
+        - Requires professional medical interpretation
+        - Should not replace doctor consultation
+        """)
+        
+        st.markdown("---")
+        st.markdown("**Source Code**: [GitHub Repository](https://github.com/Pranay625/Diabetes-Analyzer)")
 
 # History in sidebar
 with st.sidebar.expander("📜 Prediction History"):
@@ -295,4 +516,9 @@ with st.sidebar.expander("📜 Prediction History"):
 
 # Footer
 st.markdown("---")
-st.caption("Built with ❤️ using XGBoost + SHAP | [GitHub Repo](https://github.com/Pranay625/Diabetes-Analyzer) | Educational Project")
+st.markdown("""
+    <div style="text-align: center; padding: 2rem 0 1rem 0; color: #666666;">
+        <p style="margin: 0;">Built with ❤️ using <strong>XGBoost</strong> + <strong>SHAP</strong></p>
+        <p style="margin: 0.5rem 0 0 0;"><a href="https://github.com/Pranay625/Diabetes-Analyzer" target="_blank" style="color: #667eea;">View on GitHub</a> | Educational Project</p>
+    </div>
+    """, unsafe_allow_html=True)
