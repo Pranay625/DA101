@@ -218,10 +218,6 @@ st.markdown("""
 st.markdown("")
 st.info("⚠️ **Disclaimer:** Educational tool only. Not a medical diagnosis. Always consult a healthcare professional.")
 
-# Session state for history
-if 'history' not in st.session_state:
-    st.session_state.history = []
-
 # Sidebar inputs
 st.sidebar.markdown("### 🩺 Enter Your Health Data")
 st.sidebar.markdown("---")
@@ -269,11 +265,6 @@ if st.sidebar.button("🔍 Predict My Risk", use_container_width=True):
         input_scaled = scaler.transform(df_input)
         prediction = model.predict(input_scaled)[0]
         probability = model.predict_proba(input_scaled)[0][1]
-        
-        st.session_state.history.append({
-            'probability': probability,
-            'risk_level': "High" if probability > 0.7 else "Moderate" if probability > 0.3 else "Low"
-        })
 
     tab1, tab2, tab3, tab4 = st.tabs(["📊 Risk Result", "🔍 Why This Prediction", "💡 Recommendations", "ℹ️ About"])
 
@@ -502,23 +493,13 @@ if st.sidebar.button("🔍 Predict My Risk", use_container_width=True):
         """)
         
         st.markdown("---")
-        st.markdown("**Source Code**: [GitHub Repository](https://github.com/Pranay625/Diabetes-Analyzer)")
-
-# History in sidebar
-with st.sidebar.expander("📜 Prediction History"):
-    if st.session_state.history:
-        for i, entry in enumerate(reversed(st.session_state.history)):
-            st.write(f"**Prediction {len(st.session_state.history)-i}**")
-            st.write(f"Risk: {entry['risk_level']} ({entry['probability']:.1%})")
-            st.write("---")
-    else:
-        st.write("No predictions yet")
+        st.markdown("**Source Code**: [GitHub Repository](https://github.com/Pranay625/DA101)")
 
 # Footer
 st.markdown("---")
 st.markdown("""
     <div style="text-align: center; padding: 2rem 0 1rem 0; color: #666666;">
         <p style="margin: 0;">Built with ❤️ using <strong>XGBoost</strong> + <strong>SHAP</strong></p>
-        <p style="margin: 0.5rem 0 0 0;"><a href="https://github.com/Pranay625/Diabetes-Analyzer" target="_blank" style="color: #667eea;">View on GitHub</a> | Educational Project</p>
+        <p style="margin: 0.5rem 0 0 0;"><a href="https://github.com/Pranay625/DA101" target="_blank" style="color: #667eea;">View on GitHub</a> | Educational Project</p>
     </div>
     """, unsafe_allow_html=True)
